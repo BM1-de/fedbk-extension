@@ -85,13 +85,13 @@
       pickMarked: 'Markiertes Element wählen', choose: (d) => `Wählen: ${d}`, marked: (d) => `Markiert: ${d}`,
       noMore: (d) => `Kein weiteres Element in dieser Richtung. Markiert: ${d}`, noElement: 'Kein Element gefunden.',
       wholePage: 'Ganze Seite melden', cancel: 'Abbrechen', pickActive: 'Auswahlmodus aktiv.',
-      prioNormal: 'Normal', prioHigh: 'Hoch', prioLow: 'Niedrig', project: 'Projekt',
+      prioNormal: 'Normal', prioHigh: 'Hoch', prioLow: 'Niedrig', project: 'Projekt', teamOnly: 'Nur für das Team sichtbar',
       whatChange: 'Was soll geändert werden?', priority: 'Priorität', send: 'Senden', otherSpot: 'Andere Stelle wählen',
       formTitle: 'Feedback geben', spot: (d) => `Stelle: ${d}`, wholePageInfo: 'Gilt für die ganze Seite',
       describeChange: 'Bitte beschreib kurz, was geändert werden soll.',
       howTitle: 'Wie möchtest du Feedback senden?',
-      howText: 'Angemeldet siehst du deine Hinweise und die Antworten darauf. Ohne Anmeldung gibst du nur deinen Namen und deine E-Mail-Adresse an.',
-      signIn: 'Anmelden', withoutSignIn: 'Ohne Anmeldung senden', yourName: 'Dein Name', yourEmail: 'Deine E-Mail-Adresse',
+      contactTitle: 'Kontakt für Rückfragen (optional)', howText: 'Name und E-Mail sind freiwillig. Mit E-Mail erhältst du Rückfragen und eine Nachricht, wenn wir den Hinweis archivieren.', attachShot: 'Screenshot des sichtbaren Bereichs mitsenden',
+      signIn: 'Anmelden', withoutSignIn: 'Ohne Anmeldung senden', yourName: 'Name (optional)', yourEmail: 'E-Mail (optional)',
       emailNeeded: 'Bitte gib eine gültige E-Mail-Adresse an.',
       shooting: 'Screenshot wird erstellt …', sending: 'Wird gesendet …',
       sendFailed: 'Das Senden hat nicht geklappt. Bitte versuch es noch einmal.',
@@ -133,13 +133,13 @@
       pickMarked: 'Select highlighted element', choose: (d) => `Select: ${d}`, marked: (d) => `Highlighted: ${d}`,
       noMore: (d) => `No further element in this direction. Highlighted: ${d}`, noElement: 'No element found.',
       wholePage: 'Report the whole page', cancel: 'Cancel', pickActive: 'Selection mode on.',
-      prioNormal: 'Normal', prioHigh: 'High', prioLow: 'Low', project: 'Project',
+      prioNormal: 'Normal', prioHigh: 'High', prioLow: 'Low', project: 'Project', teamOnly: 'Team only',
       whatChange: 'What should be changed?', priority: 'Priority', send: 'Send', otherSpot: 'Choose another spot',
       formTitle: 'Give feedback', spot: (d) => `Spot: ${d}`, wholePageInfo: 'Applies to the whole page',
       describeChange: 'Please describe briefly what should be changed.',
       howTitle: 'How would you like to send feedback?',
-      howText: 'Signed in, you see your feedback and the answers to it. Without signing in you only give your name and email address.',
-      signIn: 'Sign in', withoutSignIn: 'Send without signing in', yourName: 'Your name', yourEmail: 'Your email address',
+      contactTitle: 'Contact details (optional)', howText: 'Name and email are optional. Add your email for follow-up questions and a notification when we archive your feedback.', attachShot: 'Include a screenshot of the visible area',
+      signIn: 'Sign in', withoutSignIn: 'Send without signing in', yourName: 'Name (optional)', yourEmail: 'Email (optional)',
       emailNeeded: 'Please enter a valid email address.',
       shooting: 'Taking a screenshot …', sending: 'Sending …',
       sendFailed: 'Sending did not work. Please try again.',
@@ -181,13 +181,13 @@
       pickMarked: 'Choisir l’élément en surbrillance', choose: (d) => `Choisir${NB}: ${d}`, marked: (d) => `En surbrillance${NB}: ${d}`,
       noMore: (d) => `Aucun autre élément dans cette direction. En surbrillance${NB}: ${d}`, noElement: 'Aucun élément trouvé.',
       wholePage: 'Signaler toute la page', cancel: 'Annuler', pickActive: 'Mode sélection activé.',
-      prioNormal: 'Normale', prioHigh: 'Haute', prioLow: 'Basse', project: 'Projet',
+      prioNormal: 'Normale', prioHigh: 'Haute', prioLow: 'Basse', project: 'Projet', teamOnly: 'Équipe uniquement',
       whatChange: `Que faut-il modifier${NN}?`, priority: 'Priorité', send: 'Envoyer', otherSpot: 'Choisir un autre endroit',
       formTitle: 'Donner votre avis', spot: (d) => `Endroit${NB}: ${d}`, wholePageInfo: 'Concerne toute la page',
       describeChange: 'Veuillez décrire brièvement ce qui doit être modifié.',
       howTitle: `Comment souhaitez-vous envoyer votre retour${NN}?`,
-      howText: 'Une fois connecté, vous voyez vos retours et les réponses. Sans connexion, vous indiquez seulement votre nom et votre adresse e-mail.',
-      signIn: 'Se connecter', withoutSignIn: 'Envoyer sans connexion', yourName: 'Votre nom', yourEmail: 'Votre adresse e-mail',
+      contactTitle: 'Coordonnées (facultatif)', howText: 'Nom et e-mail facultatifs. Avec votre e-mail, vous recevrez nos questions et une notification à l’archivage.', attachShot: 'Joindre une capture de la zone visible',
+      signIn: 'Se connecter', withoutSignIn: 'Envoyer sans connexion', yourName: 'Nom (facultatif)', yourEmail: 'E-mail (facultatif)',
       emailNeeded: 'Veuillez saisir une adresse e-mail valide.',
       shooting: 'Capture d’écran en cours…', sending: 'Envoi en cours…',
       sendFailed: 'L’envoi n’a pas abouti. Veuillez réessayer.',
@@ -265,7 +265,7 @@
     const width = de.clientWidth || innerWidth, height = innerHeight, sx = scrollX, sy = scrollY;
     const canvas = await lib.domToCanvas(de, {
       width, height, scale: Math.min(devicePixelRatio || 1, 2), timeout: 8000,
-      filter: (node) => node !== host,
+      filter: (node) => node !== host && !(state.anon && node.matches?.('input, textarea, [contenteditable], [data-private]')),
       // Scrolled boxes inside the page keep their position; the page scroll itself is applied below.
       features: { restoreScrollPosition: true },
       onCloneNode: (clone) => {
@@ -292,7 +292,7 @@
       return url ? { image: await loadImage(url), cssWidth: innerWidth } : null;
     },
   } : {
-    connected: () => !!store.get(TOKEN_KEY),
+    connected: () => !cfg.guestOnly && !!store.get(TOKEN_KEY),
     async api(method, path, body) {
       const token = store.get(TOKEN_KEY);
       if (!token) return { ok: false, status: 401, data: {} };
@@ -323,6 +323,13 @@
 
   /** Robust CSS selector: a stable id, a test attribute, else the shortest unique :nth-of-type path. */
   function selectorFor(el) {
+    if (state.anon) {
+      const path = [];
+      for (let e = el; e?.parentElement && e !== document.body; e = e.parentElement) {
+        path.unshift(e.localName + ':nth-child(' + (Array.from(e.parentElement.children).indexOf(e) + 1) + ')');
+      }
+      return ['body', ...path].join(' > ');
+    }
     if (el.id && stableId(el.id) && countOf(`#${cssEscape(el.id)}`) === 1) return `#${cssEscape(el.id)}`;
     for (const a of TEST_ATTRS) {
       const v = el.getAttribute(a);
@@ -395,7 +402,7 @@
   // ---------------------------------------------------------------------------------------------
   // UI: closed shadow root on <html>
 
-  // Look of the App-Baukasten (dev/baukasten, Fedbk accent): the token values are copied here because the
+  // Look of the App-Baukasten (produkte/ogentur/baukasten, Fedbk accent): the token values are copied here because the
   // collector runs on customer sites and must not load anything (no web fonts, no stylesheet). Light by
   // default, dark when the visitor's system is dark; cfg.theme ('light' | 'dark') overrides. Pins, marker
   // and the screenshot drawing stay in the light accent: they sit on the customer page, not on our panels.
@@ -437,7 +444,7 @@
     .dot { position: fixed; z-index: 2147483646; pointer-events: none; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
       background: ${ACCENT}; border: 3px solid #fff; box-shadow: 0 2px 8px -1px rgba(20,20,25,.45); }
 
-    .bar { position: fixed; z-index: 2147483647; right: 16px; bottom: 16px; display: flex; gap: 8px; align-items: center; }
+    .bar { flex-wrap: wrap; justify-content: flex-end; max-width: calc(100vw - 32px); position: fixed; z-index: 2147483647; right: 16px; bottom: 16px; display: flex; gap: 8px; align-items: center; }
     .bar button { border-radius: 999px; box-shadow: var(--shadow); }
     .bar .main { min-height: 46px; padding: 0 20px 0 10px; font-size: 1rem; }
     .bar .main[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--surface); }
@@ -445,6 +452,16 @@
       color: var(--accent); font-size: 14px; font-weight: 800; line-height: 1; }
     .bar .main[aria-pressed="true"] .mark { background: var(--accent); color: var(--on-accent); }
     .bar .ghost { min-height: 46px; }
+    .bar.guest { right: 0; bottom: auto; top: 57%; transform: translateY(-50%); }
+    .bar.guest .main { writing-mode: vertical-rl; padding: 12px 6px; border-radius: 10px 0 0 10px; min-width: 32px; font-size: 14px; }
+    .bar.guest .mark { display: none; }
+    .ui:has(.panel) .bar.guest { display: none; }
+    @media (max-width: 640px) {
+      .bar.guest .main { min-width: 26px; padding: 10px 3px; font-size: 13px; }
+    }
+    .bar.guest.bottom { top: auto; right: max(16px, env(safe-area-inset-right)); bottom: 0; transform: none; }
+    .bar.guest.bottom .main { writing-mode: horizontal-tb; padding: 4px 12px calc(4px + env(safe-area-inset-bottom));
+      min-height: 30px; border-radius: 7px 7px 0 0; box-shadow: none; font-size: 13px; line-height: 1.3; }
     .bar .proj select { width: auto; max-width: 16rem; min-height: 46px; border-radius: 999px; padding: 0 16px; font-weight: 600; box-shadow: var(--shadow); }
 
     .pin { position: fixed; z-index: 2147483644; width: 28px; height: 28px; min-width: 28px; min-height: 28px; padding: 0; margin: -14px 0 0 -14px;
@@ -480,6 +497,9 @@
       border-radius: 10px; background: var(--surface); color: var(--text); }
     textarea { resize: vertical; min-height: 88px; }
     [aria-invalid="true"] { border-color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger); }
+    .contact { margin-top: 12px; border-block: 1px solid var(--line); padding-block: 10px; }
+    .contact summary { font-weight: 600; cursor: pointer; }
+    .contact[open] summary { margin-bottom: 8px; }
     .check { display: flex; gap: 8px; align-items: center; font-weight: 400; margin: 8px 0; }
     .check input { width: 20px; height: 20px; min-height: 0; margin: 0; accent-color: var(--accent); }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
@@ -558,7 +578,7 @@
     // Extension on a page that belongs to several projects: the current one, switchable right in the bar.
     projectBar = MODE === 'extension' ? h('select', { id: 'bm1-bar-project', onchange: () => switchProject(projectBar.value) }) : null;
     projectBox = projectBar ? h('label', { className: 'proj', hidden: true }, h('span', { className: 'vh' }, tr('project')), projectBar) : null;
-    bar = h('div', { className: 'bar', role: 'region', 'aria-label': 'Fedbk' }, projectBox, listBtn, feedbackBtn, closeBtn);
+    bar = h('div', { className: cfg.guestOnly ? (cfg.position === 'bottom-right' ? 'bar guest bottom' : 'bar guest') : 'bar', role: 'region', 'aria-label': 'Fedbk' }, projectBox, listBtn, feedbackBtn, closeBtn);
     ui.append(box, dot, pinsLayer, bar, live);
     root.append(h('style', { textContent: CSS_TEXT }), ui);
     document.documentElement.append(host);
@@ -615,9 +635,12 @@
   /** Extension: another project of this page; remembered for the website, markers and list follow. */
   function switchProject(key) {
     const next = state.projects.find(p => p.key === key);
-    if (!next || next.key === state.project?.key) return Promise.resolve();
+    if (!next) return Promise.resolve();
+    state.chooseProject = false;
     state.project = next;
     if (MODE === 'extension') ext.runtime.sendMessage({ type: 'bm1-issue:project', origin: location.origin, key: next.key, keys: state.projects.map(p => p.key) }).catch(() => {});
+    const formProject = dlg?.node.querySelector('#bm1-project');
+    if (formProject) formProject.value = key;
     state.tasks = [];
     renderPins();
     announce(`${tr('project')}: ${next.name}`);
@@ -890,16 +913,31 @@
 
   function openForm(el, px, py, point, opener) {
     const titleId = 'bm1-form-t';
-    const fieldText = h('textarea', { id: 'bm1-text', rows: 4, required: true, 'aria-required': 'true', maxLength: 20000 });
+    const fieldText = h('textarea', { id: 'bm1-text', rows: state.anon ? 3 : 4, required: true, 'aria-required': 'true', maxLength: 20000 });
     const prio = h('select', { id: 'bm1-prio' },
       h('option', { value: 'normal', selected: true }, tr('prioNormal')), h('option', { value: 'high' }, tr('prioHigh')), h('option', { value: 'low' }, tr('prioLow')));
     const projectSel = state.projects.length > 1
       ? h('select', { id: 'bm1-project' }, state.projects.map(p => h('option', { value: p.key, selected: p.key === state.project.key }, p.name)))
       : null;
+    if (projectSel && state.chooseProject) {
+      projectSel.required = true;
+      projectSel.prepend(h('option', { value: '', disabled: true }, tr('project') + ' …'));
+      projectSel.value = '';
+    }
     const err = h('p', { className: 'err', id: 'bm1-text-err', hidden: true });
     const anon = MODE === 'widget' && !!state.anon && !transport.connected();
+    const internal = h('input', { type: 'checkbox' });
+    const internalLabel = h('label', { className: 'check' }, internal, tr('teamOnly'));
+    function showVisibility() {
+      const project = state.projects.find(p => p.key === projectSel?.value) ?? state.project;
+      internalLabel.hidden = !project.team || anon;
+      if (internalLabel.hidden) internal.checked = false;
+    }
+    showVisibility();
+    projectSel?.addEventListener('change', showVisibility);
+    const includeShot = anon ? h('input', { type: 'checkbox', id: 'bm1-shot' }) : null;
     const fieldName = anon ? h('input', { id: 'bm1-name', type: 'text', autocomplete: 'name', maxLength: 100 }) : null;
-    const fieldEmail = anon ? h('input', { id: 'bm1-email', type: 'email', autocomplete: 'email', required: true, 'aria-required': 'true', maxLength: 200 }) : null;
+    const fieldEmail = anon ? h('input', { id: 'bm1-email', type: 'email', autocomplete: 'email', maxLength: 200 }) : null;
     const emailErr = anon ? h('p', { className: 'err', id: 'bm1-email-err', hidden: true }) : null;
     // Honeypot for bots: invisible, not focusable, ignored by assistive technology.
     const trap = anon ? h('input', { type: 'text', name: 'website', tabIndex: -1, autocomplete: 'off', className: 'vh', 'aria-hidden': 'true' }) : null;
@@ -911,8 +949,13 @@
       projectSel ? [h('label', { htmlFor: 'bm1-project' }, tr('project')), projectSel] : null,
       h('label', { htmlFor: 'bm1-text' }, tr('whatChange')),
       fieldText, err,
-      h('label', { htmlFor: 'bm1-prio' }, tr('priority')), prio,
-      anon ? [h('label', { htmlFor: 'bm1-name' }, tr('yourName')), fieldName, h('label', { htmlFor: 'bm1-email' }, tr('yourEmail')), fieldEmail, emailErr, trap] : null,
+      anon ? [
+        h('details', { className: 'contact' }, h('summary', {}, tr('contactTitle')),
+          h('p', { className: 'meta' }, tr('howText')),
+          h('label', { htmlFor: 'bm1-name' }, tr('yourName')), fieldName,
+          h('label', { htmlFor: 'bm1-email' }, tr('yourEmail')), fieldEmail, emailErr),
+        trap, h('label', { className: 'check', htmlFor: 'bm1-shot' }, includeShot, tr('attachShot'))
+      ] : [h('label', { htmlFor: 'bm1-prio' }, tr('priority')), prio, internalLabel],
       h('div', { className: 'actions' }, sendBtn, cancelBtn, otherBtn),
       status);
     const node = h('section', { className: 'panel', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': titleId, 'data-kind': 'form', lang: LANG },
@@ -937,28 +980,29 @@
       if (!text) { setError(tr('describeChange')); return; }
       setError('');
       if (anon) {
-        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(fieldEmail.value.trim());
+        const ok = !fieldEmail.value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(fieldEmail.value.trim());
         emailErr.textContent = ok ? '' : tr('emailNeeded');
         emailErr.hidden = ok;
         if (ok) { fieldEmail.removeAttribute('aria-invalid'); fieldEmail.removeAttribute('aria-describedby'); }
-        else { fieldEmail.setAttribute('aria-invalid', 'true'); fieldEmail.setAttribute('aria-describedby', 'bm1-email-err'); fieldEmail.focus(); return; }
+        else { fieldEmail.closest('details').open = true; fieldEmail.setAttribute('aria-invalid', 'true'); fieldEmail.setAttribute('aria-describedby', 'bm1-email-err'); fieldEmail.focus(); return; }
       }
+      if (projectSel && !projectSel.reportValidity()) return;
       const project = state.projects.find(p => p.key === projectSel?.value) ?? state.project;
       for (const b of [sendBtn, cancelBtn, otherBtn]) b.disabled = true;
       status.textContent = tr('shooting');
-      const shot = await capture(state.draft);
+      const shot = !anon || includeShot.checked ? await capture(state.draft) : null;
       const screenshot = shot?.data;
       status.textContent = tr('sending');
       const payload = {
-        text, priority: prio.value, url: pageUrl(), source: MODE,
+        text, teamOnly: !anon && !!project.team && internal.checked, priority: prio.value, url: anon ? location.origin + location.pathname.replace(/\/(r|invite|reset|verify|confirm|unsubscribe|token)\/.*/i, '/$1/…').replace(/\/[\w-]{24,}/g, '/…') : pageUrl(), source: MODE,
         selector: el && el.isConnected ? selectorFor(el) : '',
-        html: el ? el.outerHTML.slice(0, 300) : '',
+        html: el && !anon ? el.outerHTML.slice(0, 300) : '',
         pinX: el ? px : null, pinY: el ? py : null,
-        meta: { ...browserData(), ...(shot?.pin ? { shotPin: shot.pin } : {}) },
+        meta: { ...browserData(), ...(anon ? { pageTitle: '' } : {}), ...(shot?.pin ? { shotPin: shot.pin } : {}) },
       };
       if (screenshot) payload.screenshot = screenshot;
       const r = anon
-        ? await sendPublic({ ...payload, name: fieldName.value.trim(), email: fieldEmail.value.trim(), website: trap.value })
+        ? await sendPublic({ ...payload, name: fieldName.value.trim(), email: fieldEmail.value.trim(), contact: !!fieldEmail.value.trim(), lang: LANG, website: trap.value })
         : await call('POST', `/api/v1/projects/${enc(project.key)}/tasks`, payload);
       if (!anon && r.status === 401) return;
       if (!r.ok || !r.data?.task) {
@@ -967,7 +1011,8 @@
         setError(errorText(r, tr('sendFailed')));
         return;
       }
-      if (project.key === state.project.key && !r.data.task.hidden) { state.tasks.push(r.data.task); renderPins(); }
+      if (projectSel && (state.chooseProject || project.key !== state.project.key)) await switchProject(project.key);
+      else if (project.key === state.project.key && !r.data.task.hidden) { state.tasks.push(r.data.task); renderPins(); }
       done(r.data.task, !!screenshot, opener);
     });
     scheduleLayout();
@@ -1034,18 +1079,20 @@
   // ---------------------------------------------------------------------------------------------
   // Pins of existing tasks
 
-  async function loadPins() {
+  async function loadPins(focusTask = true) {
     if (!host || !state.project || !transport.connected()) return;
     const key = state.project.key;
     // Silent: an expired token on page load must not pop up a dialog; the next "Feedback" click reconnects.
     const r = await call('GET', `/api/v1/projects/${enc(key)}/pins?url=${enc(pageUrl())}`, undefined, { silent: MODE === 'widget' });
     if (!r.ok || state.project?.key !== key) return;
+    state.project.team = !!r.data?.project?.team;
     state.tasks = Array.isArray(r.data?.tasks) ? r.data.tasks : [];
     renderPins();
-    focusHashTask();
+    if (focusTask && !dlg) focusHashTask();
   }
 
-  const visibleTasks = () => state.tasks.filter(t => state.showDone || !t.done);
+  window.addEventListener('focus', () => { if (host && !pickCtl) void loadPins(false); });
+  const visibleTasks = () => state.tasks.filter(t => !t.archived && (state.showDone || !t.done));
 
   function renderPins() {
     if (!pinsLayer) return;
@@ -1058,6 +1105,8 @@
           'aria-label': tr('pinLabel', t.ref, t.title, t.done), title: `${t.ref}: ${t.title}`,
           onclick: (e) => openTask(t, e.currentTarget),
         }, String(t.number));
+        if (/^#[0-9a-f]{6}$/i.test(t.color)) t._pin.style.backgroundColor = t.color;
+        t._pin.title = t.ref + ' · ' + t.column + ' · ' + t.title;
         pinsLayer.append(t._pin);
       }
     }
@@ -1118,11 +1167,11 @@
     node.style.left = `${Math.round(left)}px`;
   }
 
-  /** #bm1-issue=<taskId>: highlight that task's marker, scroll there and show the task. */
+  /** #fedbk=<taskId> (also accepts legacy #bm1-issue links): highlight that task's marker, scroll there and show the task. */
   function focusHashTask() {
-    const m = /(?:^#|&)bm1-issue=([^&]+)/.exec(location.hash);
+    const m = /(?:^#|&)(?:fedbk|bm1-issue)=([0-9]+)(?:&|$)/.exec(location.hash);
     if (!m || !state.tasks.length) return;
-    const id = decodeURIComponent(m[1]);
+    const id = m[1];
     const t = state.tasks.find(x => String(x.id) === id);
     if (!t) return;
     if (t.done && !state.showDone) { state.showDone = true; renderPins(); }
@@ -1278,7 +1327,7 @@
   }
 
   async function initWidget() {
-    if (!cfg.key || !BASE) return;
+    if (!cfg.key || !BASE || (cfg.guestOnly && window.top !== window)) return;
     await domReady();
     let res;
     try {
@@ -1287,11 +1336,13 @@
     if (!res.ok) return; // 404: website not enabled for the project, show nothing
     const d = await res.json().catch(() => null);
     if (!d?.project?.key) return;
+    if (cfg.guestOnly && !d.project.public) return;
+    state.anon = !!cfg.guestOnly;
     state.project = d.project;
     state.projects = [d.project];
     state.name = store.get(NAME_KEY) ?? '';
     setLang('widget', d.lang);
-    addEventListener('message', onMessage);
+    if (!cfg.guestOnly) addEventListener('message', onMessage);
     mount();
     loadPins();
     loadMe();
@@ -1303,14 +1354,15 @@
     const projects = Array.isArray(c.projects) && c.projects.length ? c.projects : (c.project ? [c.project] : []);
     if (!projects.length) return;
     state.projects = projects;
+    state.chooseProject = !!c.chooseProject;
     const keep = state.project && projects.find(p => p.key === state.project.key);
     state.project = keep ?? projects.find(p => p.key === c.project?.key) ?? projects[0];
     setLang('me', c.lang);
     await domReady();
-    const fresh = !host;
+
     mount();
     renderBar();
-    if (fresh || !keep) await loadPins();
+    await loadPins();
     if (!c.view) startPick();
   }
 

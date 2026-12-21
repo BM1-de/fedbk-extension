@@ -152,7 +152,7 @@ async function notice(tabId, text) {
   await api.scripting.executeScript({ target: { tabId }, func: showNotice, args }).catch(() => {});
 }
 
-/** Collector on the tab: marking mode (toolbar button) or only the markers (view: link with #bm1-issue=…). */
+/** Collector on the tab: marking mode (toolbar button) or only the markers (view: link with #fedbk=…). */
 async function start(tab, view = false) {
   if (!tab?.id) return;
   const origin = originOf(tab.url ?? '');
@@ -171,8 +171,9 @@ async function start(tab, view = false) {
     return;
   }
   const { choices = {} } = await api.storage.local.get('choices');
-  const project = projects.find(p => p.key === choices[choiceKey(origin, projects)]) ?? projects[0];
-  const cfg = { mode: 'extension', base: BASE, project, projects, view, lang };
+  const chosen = projects.find(p => p.key === choices[choiceKey(origin, projects)]);
+  const project = chosen ?? projects[0];
+  const cfg = { mode: 'extension', base: BASE, project, projects, chooseProject: !chosen && projects.length > 1, view, lang };
   try {
     // Collector already on the page: activate it again; otherwise hand over the settings and inject it.
     const [res] = await api.scripting.executeScript({
@@ -191,10 +192,10 @@ async function start(tab, view = false) {
 
 api.action.onClicked.addListener((tab) => { start(tab); });
 
-// Links from the board (#bm1-issue=<id>) show the task's marker on its page.
+// Links from the board (#fedbk=<id>, formerly #bm1-issue=<id>) show the task's marker on its page.
 api.tabs.onUpdated.addListener((tabId, info, tab) => {
   const url = info.url ?? (info.status === 'complete' ? tab.url : '');
-  if (!url || !url.includes('#bm1-issue=') || originOf(url) === BASE_ORIGIN) return;
+  if (!url || !/^[^#]*#(?:fedbk|bm1-issue)=[0-9]+(?:&|$)/.test(url) || originOf(url) === BASE_ORIGIN) return;
   if (info.status !== 'complete' && tab.status !== 'complete') return;
   start(tab, true);
 });
