@@ -24,3 +24,25 @@ Give feedback right on the website: click an element, write a note, done. Screen
 **Privacy:** the extension only sends what you submit (note, marked element, screenshot, browser data) and only to fedbk.app. See the [privacy policy](https://fedbk.app/datenschutz).
 
 This repository is updated automatically from the Fedbk source; changes made here directly are overwritten.
+
+<!-- bm1-verweise:start -->
+
+## Weitere Projekte von BM1
+
+| Projekt | Zweck |
+| ------- | ------- |
+| [Postiz Approvals](https://github.com/BM1-de/postiz-approvals) | Social-Media-Entwürfe von Kunden freigeben lassen |
+| [File No-Index](https://github.com/BM1-de/file_noindex) | Einzelne Dateien in TYPO3 von der Suchmaschinenindexierung ausschließen |
+| [RatingStar WordPress](https://github.com/BM1-de/ratingstar-wordpress) | Das RatingStar-Siegel in WordPress einbinden |
+
+## Über BM1
+
+<a href="https://bm1.de"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/docs/bm1/logo-bm1-negativ.svg"><img src=".github/docs/bm1/logo-bm1.svg" alt="BM1" width="180"></picture></a>
+
+Entwickelt und gepflegt von [BM1](https://bm1.de), der Baumgärtner Marketing GmbH aus
+Bayreuth: Agentur für [Websites](https://bm1.de/websites/),
+[Webentwicklung](https://bm1.de/webentwicklung/), [SEO](https://bm1.de/seo/) und
+[individuelle digitale Lösungen](https://bm1.de/digitale-spezial-themen/). Wenn Sie Hilfe mit Fedbk, Ihrer Website oder einer Schnittstelle brauchen,
+[sprechen Sie uns an](https://bm1.de/kontakt/).
+
+<!-- bm1-verweise:end -->
